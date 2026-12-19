@@ -46,15 +46,17 @@
     .event-tag.multi.end { margin-right: 0; width: calc(100% + var(--bleed)) !important; border-radius: 0 4px 4px 0; }
     .event-tag.multi.start.end { width: 100% !important; border-radius: 4px; }
 
-    .range-row { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-    .range-row input[type="date"] { flex: 1; min-width: 0; padding: 8px; border: 2px solid #eee; border-radius: 10px; font-size: 13px; font-family: inherit; }
+    .range-row { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+    .range-row label { display: flex; align-items: center; gap: 8px; }
+    .range-row label span { width: 32px; flex: 0 0 32px; color: #555; font-weight: bold; font-size: 13px; }
+    .range-row input[type="date"] { flex: 1; min-width: 0; width: 100%; padding: 8px 10px; border: 2px solid #eee; border-radius: 10px; font-size: 15px; font-family: inherit; box-sizing: border-box; background: white; color: #333; }
     .color-btn { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; box-sizing: border-box; }
     .color-btn.selected { border: 3px solid #333; }
     .modal-item { display:flex; justify-content:space-between; align-items:center; padding:8px; margin-bottom:5px; border-radius:8px; border: 2px solid transparent; }
     .modal-item.editing { border-color: #333; }
     #edit-banner { display:none; align-items:center; justify-content:space-between; background:#fff8e1; border:1px solid #ffe082; padding:6px 10px; border-radius:8px; font-size:13px; font-weight:bold; color:#8d6e00; }
     #edit-banner button { border:none; background:none; color:#1e88e5; font-weight:bold; cursor:pointer; font-size:13px; }
-    #modal { max-height: 90vh; overflow-y: auto; box-sizing: border-box; }
+    #modal { width: min(92vw, 340px); max-height: 90vh; overflow-y: auto; box-sizing: border-box; }
 
     .memo-container { position: relative; background: #e0f2f1; width: 450px; height: 180px; padding: 10px; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); border-left: 10px solid #b2dfdb; z-index: 100; cursor: text; }
     #memo-area { width: 100%; height: 100%; background: transparent; border: none; font-family: 'Nanum Gothic', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.8; resize: none; outline: none; display: block; color: #1a1a1a; caret-color: #ff0000 !important; padding: 10px; box-sizing: border-box; overflow-y: auto; }
@@ -144,9 +146,8 @@
             <div>
                 <div style="font-size: 13px; color: #555; margin-bottom: 6px; font-weight: bold;">📆 기간</div>
                 <div class="range-row">
-                    <input type="date" id="start-date">
-                    <span>~</span>
-                    <input type="date" id="end-date">
+                    <label><span>시작</span><input type="date" id="start-date"></label>
+                    <label><span>종료</span><input type="date" id="end-date"></label>
                 </div>
                 <div style="font-size: 11px; color: #999; margin-top: 4px;">여러 날 일정이면 종료일만 바꿔 주세요 (예: 1일~3일 수련회)</div>
             </div>
