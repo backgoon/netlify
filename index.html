@@ -38,7 +38,7 @@
     .holiday-label { font-size: 11px; font-weight: 800; display: block; margin-bottom: 3px; word-break: break-all; }
     .event-container { display: flex; flex-wrap: wrap; gap: 3px; width: 100%; padding: 2px; justify-content: flex-start; }
 
-    .event-tag { display: inline-block; padding: 2px 4px; border-radius: 4px; font-size: 11px; color: #333; line-height: 1.4; max-width: 95%; word-break: break-all; white-space: normal; box-shadow: 0 1px 2px rgba(0,0,0,0.1); cursor: pointer; }
+    .event-tag { display: inline-block; padding: 2px 4px; border-radius: 4px; font-size: 11px; color: #333; line-height: 1.4; max-width: 95%; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; white-space: normal; box-shadow: 0 1px 2px rgba(0,0,0,0.1); cursor: pointer; }
 
     /* 여러 날 일정(기간 일정): 이어진 막대처럼 보이게 */
     .event-tag.multi { --bleed: 9px; max-width: none !important; flex: 0 0 auto; width: calc(100% + var(--bleed) * 2) !important; margin-left: calc(var(--bleed) * -1); margin-right: calc(var(--bleed) * -1); border-radius: 0; box-shadow: none; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; font-weight: bold; box-sizing: border-box; }
@@ -92,11 +92,15 @@
         .memo-container:not(.active) #memo-area { display: none !important; }
         .memo-container.active { border-radius: 15px !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 90% !important; height: 350px !important; z-index: 1001 !important; padding: 15px !important; }
         
-        .grid { grid-template-columns: repeat(7, minmax(12.5%, 1fr)); gap: 1px; }
-        .event-tag { font-size: 9px; letter-spacing: -1px; padding: 2px 1px; width: 100%; box-sizing: border-box; white-space: normal; word-break: break-all; line-height: 1.1; }
+        .grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; }
+        .event-tag { font-size: 9px; letter-spacing: -1px; padding: 2px 1px; width: 100%; max-width: 100%; box-sizing: border-box; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.15; }
         .holiday-label { font-size: 9px; letter-spacing: -0.5px; }
-        .day { min-height: 90px; padding: 3px; }
-        .event-tag.multi { --bleed: 6px; }
+        .day { min-height: 90px; padding: 2px 1px; min-width: 0; }
+        /* 칸을 넓히려고 바깥 여백을 줄임 */
+        body { padding: 6px 3px; }
+        .calendar-card { padding: 3px; border-width: 1px; border-radius: 10px; }
+        .event-container { padding: 0; gap: 2px; }
+        .event-tag.multi { --bleed: 2px; }
     }
 #yearly-modal {
     display: none; 
