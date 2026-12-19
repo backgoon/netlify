@@ -416,8 +416,7 @@ const bdbConfig = {
             alert('저장 중 오류가 발생했습니다. 다시 시도해 주세요.');
             return;
         }
-        resetForm();
-        window.updateModalList();
+        window.closeAll(); // 저장하면 창 닫기
         renderCalendar();
     };
 
